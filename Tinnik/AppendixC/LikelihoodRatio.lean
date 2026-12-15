@@ -2,7 +2,7 @@ module
 
 public import Tinnik.AppendixC.Definitions
 public import PhyloNetwork.External.MitchellAllmanRhodes2019.CutModel
-public import TreeOfBlobs.ForMathlib.Analysis.SpecialFunctions.GibbsInequality
+public import Phylogenetics.ForMathlib.Analysis.SpecialFunctions.GibbsInequality
 public import PhyloNetwork.Testing.Trinomial.Tests
 public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure

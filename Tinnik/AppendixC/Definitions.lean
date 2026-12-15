@@ -5,6 +5,7 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import PhyloNetwork.ForMathlib.Analysis.SpecialFunctions.Erf
 public import PhyloNetwork.Testing.Defs
+public import PhyloNetwork.External.MitchellAllmanRhodes2019.T3Density
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FinCases
@@ -193,7 +194,7 @@ noncomputable def mu0 (φ : ℝ) (n : ℕ) : ℝ := Phylogenetics.muZero φ n
 
 noncomputable def alpha0 (φ : ℝ) : ℝ := Phylogenetics.alphaZero φ
 
-noncomputable def beta0 (φ : ℝ) : ℝ := (Real.pi / 2 - alpha0 φ) / 2
+noncomputable def beta0 (φ : ℝ) : ℝ := Phylogenetics.betaZero φ
 
 /-- Product measure makes the two marginal normals independent, as required by
 Proposition 5's identity-covariance bivariate normal construction. -/

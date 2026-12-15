@@ -19,7 +19,7 @@ proved from the theorem of lean4-allman2023 named in its docstring.
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork
-open Allman2023 (CFDetectable IsNonCut deletionMetric)
+open Allman2023 (CFDetectable deletionMetric)
 open scoped Classical
 
 namespace External.Allman2023
@@ -41,7 +41,7 @@ factor is non-cut for generic parameters. lean4-allman2023 proves it as
 `Allman2023.isGenericNull_not_isNonCut`. -/
 theorem isGenericNull_not_isNonCut (hN : N.IsPhylogenetic) (hBin : N.IsBinary) {q : Finset X}
     (hq : q.card = 4) (hnt : ¬ IsTreelike N q) :
-    IsGenericNull N {θ | N.IsMetric θ ∧ ¬ IsNonCut (nmscCF N θ 0) q} :=
+    IsGenericNull N {θ | N.IsMetric θ ∧ ¬ Allman2023.IsNonCut (nmscCF N θ 0) q} :=
   _root_.Allman2023.isGenericNull_not_isNonCut hN hBin hq hnt
 
 omit [Fintype V] [Fintype X] [DecidableEq X] in

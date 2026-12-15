@@ -739,8 +739,6 @@ end Tinnik
 @[deprecated (since := "2026-11-25")] alias TINNiK.theorem4T3_explicit := Tinnik.theorem4T3_explicit
 @[deprecated (since := "2026-11-25")] alias TINNiK.theorem4T3_of_tQuartet := Tinnik.theorem4T3_of_tQuartet
 @[deprecated (since := "2026-11-25")] alias TINNiK.tinnik_eq_tinnikOf := Tinnik.tinnik_eq_tinnikOf
-@[deprecated (since := "2026-11-25")] alias Phylogenetics.QuartetTests.not_isT3Null_of_isNonCut :=
-  Tinnik.not_isT3Null_of_isNonCut
 
 namespace TINNiK
 
