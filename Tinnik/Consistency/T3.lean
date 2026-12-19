@@ -43,16 +43,9 @@ namespace Tinnik
 
 variable {V E X : Type*} [Fintype X] [DecidableEq X]
 
-open QuartetTests in
 /-- A non-cut concordance factor (Definition 15 of Allman et al. 2023) is off model T3. -/
-theorem not_isT3Null_of_isNonCut {p : QuartetTree X → ℝ} {q : Finset X}
-    (h : Allman2023.IsNonCut p q) : ¬ IsT3Null p q := by
-  rintro ⟨s, hs, -, heq⟩
-  obtain ⟨r₁, r₂, hne, ha⟩ := QuartetTree.exists_alternatives s
-  obtain ⟨-, -, -, ht₁, ht₂⟩ := alternatives_taxa hne ha
-  have hsq := mem_treesOn.1 hs
-  exact h r₁ (mem_treesOn.2 (ht₁.trans hsq)) r₂ (mem_treesOn.2 (ht₂.trans hsq)) hne
-    (heq r₁ (by rw [ha]; simp) r₂ (by rw [ha]; simp))
+@[deprecated (since := "2026-12-14")]
+alias not_isT3Null_of_isNonCut := QuartetTests.not_isT3Null_of_isNonCut
 
 /-! ### The algorithm with the T3 option -/
 
@@ -106,7 +99,7 @@ structure T3Detectable {V E : Type*} (N : RootedNetwork V E X) (p : QuartetTree 
 theorem T3Detectable.of_cfDetectable {V E : Type*} {N : RootedNetwork V E X} {p : QuartetTree X → ℝ}
     (hdet : Allman2023.CFDetectable N p) (hno : NoAnomalousQuartets N p) : T3Detectable N p :=
   ⟨fun s hs => ⟨hno s hs, (hdet.cut s hs).2⟩, fun q hq hnt =>
-    not_isT3Null_of_isNonCut (hdet.blob q hq hnt)⟩
+    QuartetTests.not_isT3Null_of_isNonCut (hdet.blob q hq hnt)⟩
 
 /-- What the T3 test needs excludes the centroid, which is on model T3. -/
 theorem noCentroidCF_of_t3Detectable {V E : Type*} {N : RootedNetwork V E X} {p : QuartetTree X → ℝ}
@@ -692,7 +685,7 @@ private theorem tendsto_qGoodRelaxed {V E : Type*} [Fintype V] [Fintype E] {N : 
         subst hss
         exact ⟨fun hs' => absurd hs' hstrict, fun _ => hω⟩
     · refine tendsto_iidProb_of_imp hd (Eventually.of_forall fun m ω hω => ?_)
-        (hrej hq (not_isT3Null_of_isNonCut (hdet.blob q hq htl)))
+        (hrej hq (QuartetTests.not_isT3Null_of_isNonCut (hdet.blob q hq htl)))
       exact ⟨fun s hsq hcs => absurd ⟨s, hsq, hcs⟩ htl, fun _ => hω⟩
   exact tendsto_iidProb_and hd
     (tendsto_star hd hsone hq (noCentroidCF_of_cfDetectable hdet q hq) hβ) hcases

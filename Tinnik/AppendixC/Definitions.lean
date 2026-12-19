@@ -36,23 +36,15 @@ noncomputable section
 abbrev Coordinates := Fin 3 → ℝ
 abbrev Counts := Fin 3 → ℕ
 
-/-- The paper's open simplex for true generating probabilities. -/
-def OpenSimplex (p : Coordinates) : Prop :=
-  (∀ i, 0 < p i) ∧ ∑ i, p i = 1
+/-- The paper's open simplex for true generating probabilities: the distributions with every
+probability positive, the root library's `Phylogenetics.IsPosDist`. -/
+abbrev OpenSimplex (p : Coordinates) : Prop :=
+  Phylogenetics.IsPosDist p
 
-/-- The approved closed estimation simplex. -/
-def ClosedSimplex (p : Coordinates) : Prop :=
-  (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1
-
-/-- The open simplex is the set of distributions with every probability positive, the root library's
-`Phylogenetics.IsPosDist`. -/
-theorem openSimplex_iff_isPosDist (p : Coordinates) : OpenSimplex p ↔ Phylogenetics.IsPosDist p :=
-  Iff.rfl
-
-/-- The closed simplex is the set of probability distributions, the root library's
+/-- The approved closed estimation simplex: the probability distributions, the root library's
 `Phylogenetics.IsDist`. -/
-theorem closedSimplex_iff_isDist (p : Coordinates) : ClosedSimplex p ↔ Phylogenetics.IsDist p :=
-  Iff.rfl
+abbrev ClosedSimplex (p : Coordinates) : Prop :=
+  Phylogenetics.IsDist p
 
 /-- Probability-vector data, with only its defining normalization/positivity laws. -/
 structure ClosedCF where
@@ -109,8 +101,8 @@ theorem isCut_iff_onCutLine (p : Coordinates) :
 
 /-- Positive generating CFs remain admissible under closed-simplex estimation. -/
 theorem openSimplex_closedSimplex (p : Coordinates) (hp : OpenSimplex p) :
-    ClosedSimplex p := by
-  exact ⟨fun i ↦ le_of_lt (hp.1 i), hp.2⟩
+    ClosedSimplex p :=
+  Phylogenetics.IsPosDist.isDist hp
 
 /-- Count total; the paper uses `m` in the main text and `n` in Appendix C. -/
 def sampleSize (m : Counts) : ℕ := ∑ i, m i
