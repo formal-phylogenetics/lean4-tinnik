@@ -14,7 +14,7 @@ set of B-quartets. With the cut-edge splits of the induced networks, these are w
 TINNiK's Theorem 4 uses to read the tree of blobs from correct tests.
 
 Each result is stated in the source's terms, those of lean4-allman2023 and of the libraries, and
-proved from the theorem of lean4-allman2023 named in its docstring.
+proved from the theorem named in its docstring, of lean4-allman2023 or of the library that holds it.
 -/
 
 @[expose] public noncomputable section
@@ -45,11 +45,12 @@ theorem closure_complete (hN : N.IsPhylogenetic) {q : Finset X} (hq : q.card = 4
     BInferred {q' | q'.card = 4 ∧ ¬ IsTreelike N q'} {s | InducedCutSplit N s} q :=
   _root_.Allman2023.closure_complete hN hq hB
 
-/-- A quartet tree displayed on the tree of blobs is a cut-edge split of its induced network.
-lean4-allman2023 proves it as `Allman2023.inducedCutSplit_of_displays`. -/
+/-- A quartet tree displayed on the tree of blobs is a cut-edge split of its induced network. The
+library lean4-phylogenetics proves it, from lean4-allman2023, as
+`RootedNetwork.inducedCutSplit_of_displays_treeOfBlobs`. -/
 theorem inducedCutSplit_of_displays (hN : N.IsPhylogenetic) {s : QuartetTree X}
     (h : Displays (treeOfBlobs N) s) : InducedCutSplit N s :=
-  _root_.Allman2023.inducedCutSplit_of_displays hN h
+  RootedNetwork.inducedCutSplit_of_displays_treeOfBlobs hN h
 
 /-- The quartet trees displayed on the tree of blobs are the cut-edge splits of the induced networks
 on the sets of four taxa that are not B-quartets. lean4-allman2023 proves it as
@@ -65,10 +66,11 @@ section CutOrder
 variable {V E X : Type*} [DecidableEq X] {N : RootedNetwork V E X}
 
 /-- A set of four taxa has at most one quartet tree that is a cut-edge split of its induced network.
-lean4-allman2023 proves it as `Allman2023.inducedCutSplit_unique`. -/
+The library lean4-phylo-network proves it, from lean4-allman2023, as
+`PhyloNetwork.inducedCutSplit_unique`. -/
 theorem inducedCutSplit_unique (hN : N.IsPhylogenetic) {s s' : QuartetTree X}
     (hs : InducedCutSplit N s) (hs' : InducedCutSplit N s') (h : s.taxa = s'.taxa) : s = s' :=
-  _root_.Allman2023.inducedCutSplit_unique hN hs hs' h
+  PhyloNetwork.inducedCutSplit_unique hN hs hs' h
 
 /-- A cut-edge split of the induced network is a split off the empty deletion. lean4-allman2023
 proves it as `Allman2023.inducedCutSplit_iff_exists_splitOffAt`. -/

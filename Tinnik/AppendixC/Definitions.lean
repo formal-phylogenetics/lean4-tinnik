@@ -5,6 +5,7 @@ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import PhyloNetwork.ForMathlib.Analysis.SpecialFunctions.Erf
 public import PhyloNetwork.Testing.Defs
+public import Phylogenetics.Models.Distribution
 public import PhyloNetwork.External.MitchellAllmanRhodes2019.T3Density
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Tactic.Linarith
@@ -42,6 +43,16 @@ def OpenSimplex (p : Coordinates) : Prop :=
 /-- The approved closed estimation simplex. -/
 def ClosedSimplex (p : Coordinates) : Prop :=
   (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1
+
+/-- The open simplex is the set of distributions with every probability positive, the root library's
+`Phylogenetics.IsPosDist`. -/
+theorem openSimplex_iff_isPosDist (p : Coordinates) : OpenSimplex p ↔ Phylogenetics.IsPosDist p :=
+  Iff.rfl
+
+/-- The closed simplex is the set of probability distributions, the root library's
+`Phylogenetics.IsDist`. -/
+theorem closedSimplex_iff_isDist (p : Coordinates) : ClosedSimplex p ↔ Phylogenetics.IsDist p :=
+  Iff.rfl
 
 /-- Probability-vector data, with only its defining normalization/positivity laws. -/
 structure ClosedCF where

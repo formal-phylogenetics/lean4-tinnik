@@ -31,7 +31,7 @@ rev = "7063fc7b1fc63446045324210ffbed01bec0950c"
 [[require]]
 name = "Allman2023"
 git = "https://github.com/formal-phylogenetics/lean4-allman2023"
-rev = "36eb19d6576ecbd5347b1fee777b819d734c4a1d"
+rev = "061e66997986844cb5ce3faca6ab44a20da9ab06"
 
 [[require]]
 name = "mathlib"
